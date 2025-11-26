@@ -1,0 +1,283 @@
+nohup: ignoring input
+[dotenv@17.2.3] injecting env (4) from .env -- tip: 📡 add observability to secrets: https://dotenvx.com/ops
+2025-11-26T13:47:26.119Z info: Server listening on port 3000 {"service":"winston-express-demo"}
+{
+  resource: {
+    attributes: {
+      'service.name': '<service_name>',
+      'telemetry.sdk.language': 'nodejs',
+      'telemetry.sdk.name': 'opentelemetry',
+      'telemetry.sdk.version': '1.29.0'
+    }
+  },
+  instrumentationScope: {
+    name: '@opentelemetry/winston-transport',
+    version: '0.17.0',
+    schemaUrl: undefined
+  },
+  timestamp: 1764164846120000,
+  traceId: undefined,
+  spanId: undefined,
+  traceFlags: undefined,
+  severityText: 'info',
+  severityNumber: 9,
+  body: 'Server listening on port 3000',
+  attributes: {
+    service: 'winston-express-demo',
+    timestamp: '2025-11-26T13:47:26.119Z'
+  }
+}
+{
+  resource: {
+    attributes: {
+      'service.name': '<service_name>',
+      'telemetry.sdk.language': 'nodejs',
+      'telemetry.sdk.name': 'opentelemetry',
+      'telemetry.sdk.version': '1.29.0',
+      'process.pid': 26172,
+      'process.executable.name': 'node',
+      'process.executable.path': '/home/divyanshu/.nvm/versions/node/v18.20.8/bin/node',
+      'process.command_args': [
+        '/home/divyanshu/.nvm/versions/node/v18.20.8/bin/node',
+        '/home/divyanshu/Desktop/Projects/demo-tracking-app/index.js'
+      ],
+      'process.runtime.version': '18.20.8',
+      'process.runtime.name': 'nodejs',
+      'process.runtime.description': 'Node.js',
+      'process.command': '/home/divyanshu/Desktop/Projects/demo-tracking-app/index.js',
+      'process.owner': 'divyanshu',
+      'host.name': 'divyanshu-laptop',
+      'host.arch': 'amd64',
+      'host.id': '43c22fae6f4782fae18e656f679540c4'
+    }
+  },
+  instrumentationScope: undefined,
+  traceId: 'a5a04e4916d07c2aac7f9e3e0f767f6b',
+  parentSpanContext: undefined,
+  traceState: undefined,
+  name: 'middleware - logger',
+  id: '9869be76ec111ef6',
+  kind: 0,
+  timestamp: 1764164854394000,
+  duration: 992.712,
+  attributes: { 'express.name': 'logger', 'express.type': 'middleware' },
+  status: { code: 0 },
+  events: [],
+  links: []
+}
+{
+  resource: {
+    attributes: {
+      'service.name': '<service_name>',
+      'telemetry.sdk.language': 'nodejs',
+      'telemetry.sdk.name': 'opentelemetry',
+      'telemetry.sdk.version': '1.29.0',
+      'process.pid': 26172,
+      'process.executable.name': 'node',
+      'process.executable.path': '/home/divyanshu/.nvm/versions/node/v18.20.8/bin/node',
+      'process.command_args': [
+        '/home/divyanshu/.nvm/versions/node/v18.20.8/bin/node',
+        '/home/divyanshu/Desktop/Projects/demo-tracking-app/index.js'
+      ],
+      'process.runtime.version': '18.20.8',
+      'process.runtime.name': 'nodejs',
+      'process.runtime.description': 'Node.js',
+      'process.command': '/home/divyanshu/Desktop/Projects/demo-tracking-app/index.js',
+      'process.owner': 'divyanshu',
+      'host.name': 'divyanshu-laptop',
+      'host.arch': 'amd64',
+      'host.id': '43c22fae6f4782fae18e656f679540c4'
+    }
+  },
+  instrumentationScope: undefined,
+  traceId: 'a5a04e4916d07c2aac7f9e3e0f767f6b',
+  parentSpanContext: undefined,
+  traceState: undefined,
+  name: 'middleware - jsonParser',
+  id: '5939425a1241294e',
+  kind: 0,
+  timestamp: 1764164854397000,
+  duration: 305.132,
+  attributes: { 'express.name': 'jsonParser', 'express.type': 'middleware' },
+  status: { code: 0 },
+  events: [],
+  links: []
+}
+{
+  resource: {
+    attributes: {
+      'service.name': '<service_name>',
+      'telemetry.sdk.language': 'nodejs',
+      'telemetry.sdk.name': 'opentelemetry',
+      'telemetry.sdk.version': '1.29.0',
+      'process.pid': 26172,
+      'process.executable.name': 'node',
+      'process.executable.path': '/home/divyanshu/.nvm/versions/node/v18.20.8/bin/node',
+      'process.command_args': [
+        '/home/divyanshu/.nvm/versions/node/v18.20.8/bin/node',
+        '/home/divyanshu/Desktop/Projects/demo-tracking-app/index.js'
+      ],
+      'process.runtime.version': '18.20.8',
+      'process.runtime.name': 'nodejs',
+      'process.runtime.description': 'Node.js',
+      'process.command': '/home/divyanshu/Desktop/Projects/demo-tracking-app/index.js',
+      'process.owner': 'divyanshu',
+      'host.name': 'divyanshu-laptop',
+      'host.arch': 'amd64',
+      'host.id': '43c22fae6f4782fae18e656f679540c4'
+    }
+  },
+  instrumentationScope: undefined,
+  traceId: 'a5a04e4916d07c2aac7f9e3e0f767f6b',
+  parentSpanContext: undefined,
+  traceState: undefined,
+  name: 'router - /health',
+  id: 'cbb377011b3d6b85',
+  kind: 0,
+  timestamp: 1764164854398000,
+  duration: 60.031,
+  attributes: {
+    'http.route': '/api',
+    'express.name': '/health',
+    'express.type': 'router'
+  },
+  status: { code: 0 },
+  events: [],
+  links: []
+}
+{
+  resource: {
+    attributes: {
+      'service.name': '<service_name>',
+      'telemetry.sdk.language': 'nodejs',
+      'telemetry.sdk.name': 'opentelemetry',
+      'telemetry.sdk.version': '1.29.0',
+      'process.pid': 26172,
+      'process.executable.name': 'node',
+      'process.executable.path': '/home/divyanshu/.nvm/versions/node/v18.20.8/bin/node',
+      'process.command_args': [
+        '/home/divyanshu/.nvm/versions/node/v18.20.8/bin/node',
+        '/home/divyanshu/Desktop/Projects/demo-tracking-app/index.js'
+      ],
+      'process.runtime.version': '18.20.8',
+      'process.runtime.name': 'nodejs',
+      'process.runtime.description': 'Node.js',
+      'process.command': '/home/divyanshu/Desktop/Projects/demo-tracking-app/index.js',
+      'process.owner': 'divyanshu',
+      'host.name': 'divyanshu-laptop',
+      'host.arch': 'amd64',
+      'host.id': '43c22fae6f4782fae18e656f679540c4'
+    }
+  },
+  instrumentationScope: undefined,
+  traceId: 'a5a04e4916d07c2aac7f9e3e0f767f6b',
+  parentSpanContext: undefined,
+  traceState: undefined,
+  name: 'health-handler',
+  id: '8e1de8491ec9d1b3',
+  kind: 0,
+  timestamp: 1764164854399000,
+  duration: 2756.001,
+  attributes: { 'http.method': 'GET', 'http.route': '/api/health' },
+  status: { code: 0 },
+  events: [],
+  links: []
+}
+[0mGET /api/health [32m200[0m 5.803 ms - 49[0m
+{
+  resource: {
+    attributes: {
+      'service.name': '<service_name>',
+      'telemetry.sdk.language': 'nodejs',
+      'telemetry.sdk.name': 'opentelemetry',
+      'telemetry.sdk.version': '1.29.0',
+      'process.pid': 26172,
+      'process.executable.name': 'node',
+      'process.executable.path': '/home/divyanshu/.nvm/versions/node/v18.20.8/bin/node',
+      'process.command_args': [
+        '/home/divyanshu/.nvm/versions/node/v18.20.8/bin/node',
+        '/home/divyanshu/Desktop/Projects/demo-tracking-app/index.js'
+      ],
+      'process.runtime.version': '18.20.8',
+      'process.runtime.name': 'nodejs',
+      'process.runtime.description': 'Node.js',
+      'process.command': '/home/divyanshu/Desktop/Projects/demo-tracking-app/index.js',
+      'process.owner': 'divyanshu',
+      'host.name': 'divyanshu-laptop',
+      'host.arch': 'amd64',
+      'host.id': '43c22fae6f4782fae18e656f679540c4'
+    }
+  },
+  instrumentationScope: undefined,
+  traceId: 'a5a04e4916d07c2aac7f9e3e0f767f6b',
+  parentSpanContext: undefined,
+  traceState: undefined,
+  name: 'request handler - /api/health',
+  id: 'e3b9886649082d63',
+  kind: 0,
+  timestamp: 1764164854399000,
+  duration: 4286.626,
+  attributes: {
+    'http.route': '/api/health',
+    'express.name': '/api/health',
+    'express.type': 'request_handler'
+  },
+  status: { code: 0 },
+  events: [],
+  links: []
+}
+{
+  resource: {
+    attributes: {
+      'service.name': '<service_name>',
+      'telemetry.sdk.language': 'nodejs',
+      'telemetry.sdk.name': 'opentelemetry',
+      'telemetry.sdk.version': '1.29.0',
+      'process.pid': 26172,
+      'process.executable.name': 'node',
+      'process.executable.path': '/home/divyanshu/.nvm/versions/node/v18.20.8/bin/node',
+      'process.command_args': [
+        '/home/divyanshu/.nvm/versions/node/v18.20.8/bin/node',
+        '/home/divyanshu/Desktop/Projects/demo-tracking-app/index.js'
+      ],
+      'process.runtime.version': '18.20.8',
+      'process.runtime.name': 'nodejs',
+      'process.runtime.description': 'Node.js',
+      'process.command': '/home/divyanshu/Desktop/Projects/demo-tracking-app/index.js',
+      'process.owner': 'divyanshu',
+      'host.name': 'divyanshu-laptop',
+      'host.arch': 'amd64',
+      'host.id': '43c22fae6f4782fae18e656f679540c4'
+    }
+  },
+  instrumentationScope: undefined,
+  traceId: 'a5a04e4916d07c2aac7f9e3e0f767f6b',
+  parentSpanContext: undefined,
+  traceState: undefined,
+  name: 'GET /api/health',
+  id: '27367097a6532fb1',
+  kind: 1,
+  timestamp: 1764164854391000,
+  duration: 12615.233,
+  attributes: {
+    'http.url': 'http://localhost:3000/api/health',
+    'http.host': 'localhost:3000',
+    'net.host.name': 'localhost',
+    'http.method': 'GET',
+    'http.scheme': 'http',
+    'http.target': '/api/health',
+    'http.user_agent': 'curl/7.81.0',
+    'http.flavor': '1.1',
+    'net.transport': 'ip_tcp',
+    'net.host.ip': '::ffff:127.0.0.1',
+    'net.host.port': 3000,
+    'net.peer.ip': '::ffff:127.0.0.1',
+    'net.peer.port': 42858,
+    'http.status_code': 200,
+    'http.status_text': 'OK',
+    'http.route': '/api/health'
+  },
+  status: { code: 0 },
+  events: [],
+  links: []
+}
