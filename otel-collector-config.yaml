@@ -5,10 +5,9 @@ receivers:
       grpc:
 
 exporters:
-  jaeger:
-    # send to Jaeger collector endpoint inside docker-compose (14268)
-    endpoint: "http://jaeger:14268/api/traces"
-    # default: thrift over http
+  otlphttp:
+    endpoint: "http://jaeger:4318/v1/traces"
+
   logging:
     loglevel: debug
 
@@ -20,8 +19,9 @@ service:
     traces:
       receivers: [otlp]
       processors: [batch]
-      exporters: [jaeger, logging]
+      exporters: [otlphttp, logging]
     logs:
       receivers: [otlp]
       processors: [batch]
       exporters: [logging]
+      
