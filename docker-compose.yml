@@ -1,23 +1,35 @@
-version: '3.8'
+# docker-compose.yaml
+version: '3.8' # Obsolete but harmless
 services:
-  jaeger:
-    image: jaegertracing/all-in-one:1.41
-    container_name: jaeger
+  # 1. Your Node.js/Express Service (Example)
+  nodejs-app:
+    build: .
+    image: my-node-app:latest
+    # ... (Your build details)
     environment:
-      - COLLECTOR_OTLP_ENABLED=true
-    ports:
-      - "16686:16686" # Jaeger UI
-      - "14268:14268" # Jaeger collector HTTP
-      # note: do NOT map Jaeger's 4318 to host, Collector binds host 4318
+      # CRITICAL: 'collector' is the service name below (use service DNS inside compose)
+      - OTEL_EXPORTER_OTLP_ENDPOINT=http://collector:4318
+      - OTEL_SERVICE_NAME=demo-tracing-app
+    depends_on:
+      - collector
 
-  otel-collector:
-    image: otel/opentelemetry-collector:0.84.0
-    container_name: otel-collector
-    command: ["--config=/conf/otel-collector-config.yaml"]
+  # 2. The OpenTelemetry Collector Service (Must be named 'collector')
+  collector:
+    image: otel/opentelemetry-collector-contrib:latest
+    # use array form for clarity: first arg is flag, second is the path
+    command: ["--config", "/etc/otelcol-config.yaml"]
     volumes:
-      - ./otel-collector-config.yaml:/conf/otel-collector-config.yaml:ro
+      - ./otel-collector-config.yaml:/etc/otelcol-config.yaml # Mount the config file
     ports:
-      - "4317:4317"   # OTLP gRPC
-      - "4318:4318"   # OTLP HTTP
+      - "4317:4317" # OTLP gRPC
+      - "4318:4318" # OTLP HTTP
     depends_on:
       - jaeger
+
+  # 3. The Jaeger Tracing Backend (Must be named 'jaeger')
+  jaeger:
+    image: jaegertracing/all-in-one:latest
+    ports:
+      - "16686:16686" # Jaeger UI
+    environment:
+      - COLLECTOR_OTLP_ENABLED=true

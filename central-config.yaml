@@ -1,0 +1,26 @@
+receivers:
+  otlp:
+    protocols:
+      grpc:
+      http:
+
+processors:
+  batch:
+    timeout: 5s
+    send_batch_size: 512
+
+exporters:
+  logging:
+    loglevel: info
+
+  # Optional: if you want Jaeger UI on this host, enable jaeger exporter and run jaeger container
+  jaeger:
+    endpoint: "jaeger:14250"
+    insecure: true
+
+service:
+  pipelines:
+    traces:
+      receivers: [otlp]
+      processors: [batch]
+      exporters: [logging, jaeger]

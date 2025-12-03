@@ -1,27 +1,46 @@
+# collector-config.yaml
+# ----------------------------------------------------
+# 1. RECEIVERS: Defines how the Collector accepts telemetry data.
+# ----------------------------------------------------
 receivers:
   otlp:
     protocols:
-      http:
       grpc:
+        endpoint: 0.0.0.0:4317 # Standard gRPC port
+      http:
+        endpoint: 0.0.0.0:4318 # Standard HTTP port (used by your Node.js app)
 
-exporters:
-  otlphttp:
-    endpoint: "http://jaeger:4318/v1/traces"
-
-  logging:
-    loglevel: debug
-
+# ----------------------------------------------------
+# 2. PROCESSORS: Optional but recommended for efficiency.
+# ----------------------------------------------------
 processors:
-  batch:
+  batch: # Batching groups data before exporting, improving throughput.
 
+# ----------------------------------------------------
+# 3. EXPORTERS: Defines where the Collector sends the data.
+# ----------------------------------------------------
+exporters:
+  # The Jaeger Exporter uses the internal Docker service name 'jaeger'
+  jaeger:
+    endpoint: jaeger:14250 # jaeger is the service name, 14250 is Jaeger's Thrift port
+    tls:
+      insecure: true
+  
+  # The Debug Exporter is crucial for checking if the Collector is receiving data
+  debug:
+    verbosity: detailed
+
+# ----------------------------------------------------
+# 4. SERVICE: Defines the pipelines that connect R -> P -> E.
+# ----------------------------------------------------
 service:
   pipelines:
     traces:
-      receivers: [otlp]
+      receivers: [otlp] # Receive via OTLP
       processors: [batch]
-      exporters: [otlphttp, logging]
+      exporters: [jaeger, debug] # Send to Jaeger AND print to console
+    
     logs:
-      receivers: [otlp]
+      receivers: [otlp] # Receive via OTLP
       processors: [batch]
-      exporters: [logging]
-      
+      exporters: [jaeger, debug] # Send to Jaeger AND print to console
